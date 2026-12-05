@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HUGOBASAR | Minecraft Shop</title>
+
+<style>
+:root {
+    --bg: #090515;
+    --purple: #8b22ff;
+    --bright: #c36bff;
+    --white: #f7f1ff;
+    --muted: #c4b5d8;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: radial-gradient(ellipse at top, #35105f, #090515 65%);
+    color: var(--white);
+    font-family: Arial, sans-serif;
+}
+
+header {
+    background: #090515ee;
+    padding: 20px;
+    border-bottom: 1px solid #8b22ff55;
+    position: sticky;
+    top: 0;
+}
+
+nav {
+    max-width: 1100px;
+    margin: auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: bold;
+}
+
+.logo span {
+    color: var(--bright);
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin-left: 20px;
+}
+
+button {
+    background: linear-gradient(90deg, #7824ed, #c02dff);
+    color: white;
+    border: none;
+    padding: 13px 20px;
+    border-radius: 10px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 0 20px #a020ff;
+}
+
+.hero {
+    max-width: 1100px;
+    margin: auto;
+    padding: 90px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 30px;
+}
+
+.hero h1 {
+    font-size: 65px;
+    line-height: 1;
+}
+
+.hero h1 span {
+    color: var(--bright);
+}
+
+.hero p {
+    color: var(--muted);
+    font-size: 18px;
+    line-height: 1.6;
+}
+
+.hero img {
+    width: 100%;
+    max-width: 450px;
+    border-radius: 20px;
+    box-shadow: 0 0 40px #8b22ff66;
+}
+
+section {
+    max-width: 1100px;
+    margin: auto;
+    padding: 60px 20px;
+}
+
+h2 {
+    text-align: center;
+    font-size: 35px;
+    margin-bottom: 35px;
+}
+
+.products {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.card {
+    background: linear-gradient(145deg, #241440, #130b25);
+    border: 1px solid #a34aff55;
+    border-radius: 18px;
+    padding: 25px;
+    transition: .2s;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    border-color: #c36bff;
+    box-shadow: 0 0 25px #8b22ff44;
+}
+
+.card h3 {
+    font-size: 23px;
+}
+
+.card p {
+    color: var(--muted);
+    line-height: 1.5;
+}
+
+.price {
+    color: var(--bright);
+    font-weight: bold;
+    margin: 20px 0;
+}
+
+.discord {
+    text-align: center;
+    background: linear-gradient(110deg, #45118a, #21103f);
+    border: 1px solid #c36bff55;
+    border-radius: 20px;
+    padding: 40px;
+}
+
+footer {
+    text-align: center;
+    padding: 30px;
+    color: var(--muted);
+    border-top: 1px solid #8b22ff44;
+}
+
+/* WARENKORB */
+
+.cart {
+    position: fixed;
+    right: -450px;
+    top: 0;
+    width: 400px;
+    max-width: 100%;
+    height: 100%;
+    background: #150b29;
+    padding: 25px;
+    z-index: 10;
+    transition: .3s;
+    overflow-y: auto;
+    border-left: 1px solid #a34aff;
+}
+
+.cart.active {
+    right: 0;
+}
+
+.cart-item {
+    padding: 15px;
+    border-bottom: 1px solid #8b22ff55;
+}
+
+@media(max-width: 750px) {
+    .hero {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .hero h1 {
+        font-size: 45px;
+    }
+
+    .products {
+        grid-template-columns: 1fr;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<nav>
+    <div class="logo">HUGO<span>BASAR</span></div>
+
+    <div>
+        <a href="#angebote">Angebote</a>
+        <button onclick="openCart()">
+            🛒 Warenkorb (<span id="count">0</span>)
+        </button>
+    </div>
+</nav>
+</header>
+
+<div class="hero">
+
+<div>
+    <h1>HANDLE SMART.<br>
+    <span>HUGOBASAR.</span></h1>
+
+    <p>
+    Willkommen bei HUGOBASAR!
+    Dein Minecraft-Marktplatz für Spawner,
+    Mods, Schematics, Edits und Maparts.
+    </p>
+
+    <a href="#angebote">
+        <button>Angebote ansehen →</button>
+    </a>
+
+    <a href="https://discord.gg/gkcWs2tSB9"
+       target="_blank">
+        <button>Discord</button>
+    </a>
+</div>
+
+<div>
+    <img src="assets/hugobasar-logo.png"
+         alt="HUGOBASAR Logo">
+</div>
+
+</div>
+
+<section id="angebote">
+
+<h2>💜 Unsere Angebote</h2>
+
+<div class="products" id="products"></div>
+
+</section>
+
+<section>
+<div class="discord">
+
+<h2>Dein Auftrag wartet!</h2>
+
+<p>
+Fragen? Bestellungen? Individuelle Wünsche?
+Besuche unseren Discord!
+</p>
+
+<a href="https://discord.gg/gkcWs2tSB9"
+   target="_blank">
+<button>Discord beitreten ↗</button>
+</a>
+
+</div>
+</section>
+
+<footer>
+© 2026 HUGOBASAR | Minecraft Marketplace
+</footer>
+
+<div class="cart" id="cart">
+
+<h2>🛒 Warenkorb</h2>
+
+<button onclick="closeCart()">Schließen ✕</button>
+
+<div id="cartItems"></div>
+
+<br>
+
+<button onclick="checkout()">
+Bestellung über Discord
+</button>
+
+</div>
+
+<script>
+
+// PRODUKTE
+
+const products = [
+
+{
+name: "Spawner",
+icon: "🦴",
+description: "Creeper- oder Skeleton-Spawner bestellen/verkaufen",
+price: "Preis auf Anfrage"
+},
+
+{
+name: "Mods",
+icon: "⚒️",
+description: "Bestelle deine gewünschte Minecraft-Mod",
+price: "Preis auf Anfrage"
+},
+
+{
+name: "Schematics",
+icon: "📐",
+description: "Individuelle Schematics erstellen lassen",
+price: "Preis auf Anfrage"
+},
+
+{
+name: "Edits",
+icon: "🖥️",
+description: "Individuelle Video-Edits erstellen lassen",
+price: "Preis auf Anfrage"
+},
+
+{
+name: "Maparts",
+icon: "🗺️",
+description: "Individuelle Minecraft-Maparts erstellen lassen",
+price: "Preis auf Anfrage"
+}
+
+];
+
+let cart = [];
+
+const productContainer =
+document.getElementById("products");
+
+products.forEach((product, index) => {
+
+productContainer.innerHTML += `
+
+<div class="card">
+
+<h3>${product.icon} ${product.name}</h3>
+
+<p>${product.description}</p>
+
+<div class="price">
+${product.price}
+</div>
+
+<button onclick="addToCart(${index})">
++ Hinzufügen
+</button>
+
+</div>
+
+`;
+
+});
+
+// WARENKORB
+
+function addToCart(index) {
+
+cart.push(products[index]);
+
+updateCart();
+
+}
+
+function updateCart() {
+
+document.getElementById("count")
+.innerText = cart.length;
+
+const container =
+document.getElementById("cartItems");
+
+container.innerHTML = "";
+
+cart.forEach((item, index) => {
+
+container.innerHTML += `
+
+<div class="cart-item">
+
+<b>${item.name}</b>
+
+<p>${item.price}</p>
+
+<button onclick="removeItem(${index})">
+Entfernen
+</button>
+
+</div>
+
+`;
+
+});
+
+}
+
+function removeItem(index) {
+
+cart.splice(index, 1);
+
+updateCart();
+
+}
+
+function openCart() {
+
+document.getElementById("cart")
+.classList.add("active");
+
+}
+
+function closeCart() {
+
+document.getElementById("cart")
+.classList.remove("active");
+
+}
+
+// BESTELLUNG
+
+function checkout() {
+
+if(cart.length === 0) {
+
+alert("Dein Warenkorb ist leer!");
+
+return;
+
+}
+
+let message =
+"Hallo HUGOBASAR-Team! Ich möchte bestellen:\n\n";
+
+cart.forEach(item => {
+
+message += "- " + item.name + "\n";
+
+});
+
+message += "\nMein Minecraft-/Discord-Name: ";
+
+navigator.clipboard.writeText(message)
+.then(() => {
+
+alert("Bestellung kopiert! Füge sie in einem Discord-Ticket ein.");
+
+window.open(
+"https://discord.gg/gkcWs2tSB9",
+"_blank"
+);
+
+})
+.catch(() => {
+
+window.open(
+"https://discord.gg/gkcWs2tSB9",
+"_blank"
+);
+
+});
+
+}
+
+</script>
+
+</body>
+</html>
